@@ -1,6 +1,6 @@
 {
     'name': 'Kit Products in POS',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'summary': 'Sell sets of products at one fixed price in POS and Sales, '
                'taking their components out of stock',
     'description': """
@@ -35,7 +35,7 @@ stock. The kit itself holds none.
     ],
     'assets': {
         'point_of_sale._assets_pos': [
-            'mithaq_kit_product/static/src/**/*',
+            'mithaq_kit_product_pos/static/src/**/*',
         ],
     },
     'images': [

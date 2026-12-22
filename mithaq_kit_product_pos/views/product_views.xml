@@ -39,7 +39,7 @@
                     <field name="kit_show_components"/>
                 </group>
                 <field name="kit_line_ids" invisible="not is_kit_product"
-                       context="{'list_view_ref': 'mithaq_kit_product.mithaq_kit_line_view_list'}"/>
+                       context="{'list_view_ref': 'mithaq_kit_product_pos.mithaq_kit_line_view_list'}"/>
             </xpath>
         </field>
     </record>
@@ -68,7 +68,7 @@
                         </group>
                     </group>
                     <field name="kit_line_ids"
-                           context="{'list_view_ref': 'mithaq_kit_product.mithaq_kit_line_view_list'}"/>
+                           context="{'list_view_ref': 'mithaq_kit_product_pos.mithaq_kit_line_view_list'}"/>
                 </page>
             </xpath>
         </field>
