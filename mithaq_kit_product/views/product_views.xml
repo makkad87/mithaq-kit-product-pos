@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Components list shared by the backend form and the POS "Create Product" dialog -->
+    <record id="mithaq_kit_line_view_list" model="ir.ui.view">
+        <field name="name">mithaq.kit.line.list</field>
+        <field name="model">mithaq.kit.line</field>
+        <field name="arch" type="xml">
+            <list string="Kit Components" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="product_id" context="{'default_is_kit_product': False}"
+                       options="{'no_create': True}"/>
+                <field name="product_qty"/>
+                <field name="allowed_uom_ids" column_invisible="1"/>
+                <field name="product_uom_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="lst_price" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="subtotal" sum="Components Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- POS hamburger menu › Create Product / Edit Product dialog -->
+    <record id="product_template_view_form_normalized_pos_kit" model="ir.ui.view">
+        <field name="name">product.template.view.form.normalized.pos.kit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="point_of_sale.product_template_view_form_normalized_pos"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='name']/div[field[@name='is_storable']]" position="after">
+                <field name="is_kit_product"/>
+            </xpath>
+            <!-- The POS only shows its allowed categories: require one when it limits them -->
+            <xpath expr="//field[@name='pos_categ_ids']" position="attributes">
+                <attribute name="required">context.get('pos_limit_categories')</attribute>
+            </xpath>
+            <xpath expr="//group[@name='name']" position="after">
+                <group name="kit_product" invisible="not is_kit_product">
+                    <field name="kit_components_value" widget="monetary"
+                           options="{'currency_field': 'currency_id'}"/>
+                    <field name="kit_show_components"/>
+                </group>
+                <field name="kit_line_ids" invisible="not is_kit_product"
+                       context="{'list_view_ref': 'mithaq_kit_product.mithaq_kit_line_view_list'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Backend product form -->
+    <record id="product_template_form_view_kit" model="ir.ui.view">
+        <field name="name">product.template.form.kit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <!-- right under "Track Inventory" -->
+            <xpath expr="//div[field[@name='is_storable']]" position="after">
+                <field name="is_kit_product"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='general_information']" position="after">
+                <page string="Kit Components" name="kit_components" invisible="not is_kit_product">
+                    <group>
+                        <group>
+                            <field name="list_price" string="Fixed Price" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="kit_components_value" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                        </group>
+                        <group>
+                            <field name="kit_show_components"/>
+                        </group>
+                    </group>
+                    <field name="kit_line_ids"
+                           context="{'list_view_ref': 'mithaq_kit_product.mithaq_kit_line_view_list'}"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_search_view_kit" model="ir.ui.view">
+        <field name="name">product.template.search.kit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='services']" position="after">
+                <filter string="Kit Products" name="filter_kit_product" domain="[('is_kit_product', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_kit_products" model="ir.actions.act_window">
+        <field name="name">Kit Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_kit_product', '=', True)]</field>
+        <field name="context">{'default_is_kit_product': True, 'default_type': 'consu', 'default_sale_ok': True, 'default_available_in_pos': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a kit product</p>
+            <p>A kit product is sold at its own fixed price, e.g. a box of assorted chocolates. Selling it takes its components out of stock.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_sale_kit_products"
+        action="action_kit_products"
+        parent="sale.product_menu_catalog"
+        sequence="15"/>
+    <menuitem id="menu_pos_kit_products"
+        action="action_kit_products"
+        parent="point_of_sale.pos_config_menu_catalog"
+        sequence="6"/>
+</odoo>

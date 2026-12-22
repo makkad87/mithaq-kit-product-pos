@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_kit" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//td[@name='td_product_name']" position="inside">
+            <t t-set="kit_components" t-value="line._get_kit_components_text()"/>
+            <div t-if="kit_components" class="text-muted small" name="kit_components">
+                <span t-out="kit_components" t-options="{'widget': 'text'}">2 Units × Dark Truffle</span>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="report_invoice_document_kit" inherit_id="account.report_invoice_document">
+        <xpath expr="//td[@name='account_invoice_line_name']" position="inside">
+            <t t-set="kit_components" t-value="line._get_kit_components_text()"/>
+            <div t-if="kit_components" class="text-muted small" name="kit_components">
+                <span t-out="kit_components" t-options="{'widget': 'text'}">2 Units × Dark Truffle</span>
+            </div>
+        </xpath>
+    </template>
+</odoo>

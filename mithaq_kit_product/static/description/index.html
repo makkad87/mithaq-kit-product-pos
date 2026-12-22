@@ -1,0 +1,89 @@
+<section class="container py-5">
+    <div class="text-center">
+        <h1 class="font-weight-bold" style="color: #4a2c1e;">Kit Products</h1>
+        <p class="lead">Sell a set of products at one fixed price, in the Point of Sale and in Sales. When the kit is sold, its components leave the stock.</p>
+        <p>
+            <span class="badge badge-secondary p-2 m-1">Odoo 19 Community</span>
+            <span class="badge badge-secondary p-2 m-1">Point of Sale</span>
+            <span class="badge badge-secondary p-2 m-1">Sales</span>
+            <span class="badge badge-secondary p-2 m-1">Inventory</span>
+            <span class="badge badge-secondary p-2 m-1">English and Arabic</span>
+        </p>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center mb-4" style="color: #4a2c1e;">How it works</h2>
+    <p class="text-center">A customer asks for a box of assorted chocolates worth 10,000. You build it on the spot:</p>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100"><div class="card-body text-center">
+                <h4>1. Tick Kit Product</h4>
+                <p class="mb-0">On the product form, or in the Point of Sale under menu &gt; Create Product.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100"><div class="card-body text-center">
+                <h4>2. List the components</h4>
+                <p class="mb-0">Choose products, quantities and units. Set the sales price: that is the kit's fixed price.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100"><div class="card-body text-center">
+                <h4>3. Sell it</h4>
+                <p class="mb-0">The customer pays the fixed price. Every component is taken out of stock.</p>
+            </div></div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color: #4a2c1e;">Build a kit from the Point of Sale</h2>
+    <p class="text-center">The cashier creates the kit without leaving the shop session, and can sell it right away.</p>
+    <div class="text-center"><img src="pos_kit_screenshot.png" class="img-fluid" alt="Create Product dialog in the Point of Sale with Kit Product ticked and five chocolates listed"/></div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color: #4a2c1e;">Compare the fixed price with the components</h2>
+    <p class="text-center">The Kit Components tab shows what the components would cost at their own sales prices, next to the kit's price.</p>
+    <div class="text-center"><img src="product_form.png" class="img-fluid" alt="Kit Components tab on the product form"/></div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color: #4a2c1e;">The components leave the stock</h2>
+    <p class="text-center">The delivery of the kit contains its components. The kit itself holds no stock.</p>
+    <div class="text-center"><img src="delivery.png" class="img-fluid" alt="Delivery order listing the kit's components"/></div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color: #4a2c1e;">Show customers what is inside</h2>
+    <p class="text-center">List the components on the receipt, quotation, sales order and invoice, or hide them. You choose for each product.</p>
+    <div class="row">
+        <div class="col-md-4 mb-3 text-center"><img src="pos_receipt.png" class="img-fluid" alt="Point of Sale receipt listing the kit's components"/></div>
+        <div class="col-md-8 mb-3 text-center"><img src="sales_order.png" class="img-fluid" alt="Sales order document listing the kit's components"/></div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center mb-4" style="color: #4a2c1e;">All features</h2>
+    <ul>
+        <li><b>Kit Product</b> box on the product form and in the Point of Sale product dialog</li>
+        <li>Component list with quantity, unit, unit price and value</li>
+        <li><b>Show Components</b> box to list or hide the components on printed documents</li>
+        <li><b>Kit Products</b> menu in Sales and in Point of Sale, and a Kit Products filter on products</li>
+        <li>Arabic translation included</li>
+    </ul>
+    <h4 class="mt-4">Good to know</h4>
+    <ul>
+        <li>A kit bill of materials is created for each kit and kept in sync with its components. Edit the components on the product, not on the bill of materials.</li>
+        <li>The kit's cost is replaced by the total cost of its components whenever its component list changes.</li>
+        <li>A kit is always of type Goods and needs at least one component. Other kit products are not offered as components.</li>
+        <li>If the Point of Sale is restricted to some categories, any new product created there gets one of them by default, and the category becomes required. Otherwise the product would not appear in the shop.</li>
+    </ul>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center mb-4" style="color: #4a2c1e;">Requirements and support</h2>
+    <p class="text-center">Works with Odoo 19 Community. The Sales, Point of Sale, Inventory and Manufacturing apps are installed with it. No external service is used and no data is sent anywhere.</p>
+    <p class="text-center">Questions or problems? <a href="mailto:support@mithaqtech.com">support@mithaqtech.com</a></p>
+</section>

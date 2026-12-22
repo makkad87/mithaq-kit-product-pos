@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="mithaq_kit_product.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//Orderline/li[hasclass('customer-note')]" position="before">
+            <t t-set="kitTemplate" t-value="line.product_id.product_tmpl_id"/>
+            <t t-if="kitTemplate.is_kit_product and kitTemplate.kit_show_components and kitTemplate.kit_components_text">
+                <li t-foreach="kitTemplate.kit_components_text.split('\n')" t-as="kitComponent"
+                    t-key="kitComponent_index" class="kit-component ps-2" t-esc="kitComponent"/>
+            </t>
+        </xpath>
+    </t>
+</templates>
