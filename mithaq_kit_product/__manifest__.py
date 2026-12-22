@@ -1,11 +1,11 @@
 {
-    'name': 'Kit Products',
-    'version': '19.0.1.0.1',
+    'name': 'Kit Products in POS',
+    'version': '19.0.1.0.2',
     'summary': 'Sell sets of products at one fixed price in POS and Sales, '
                'taking their components out of stock',
     'description': """
-Kit Products
-============
+Kit Products in POS
+===================
 Sell a set of products at one fixed price, e.g. a box of assorted chocolates for 10,000.
 The salesperson builds the kit on the spot; when it is sold, its components leave the
 stock. The kit itself holds none.
